@@ -16,7 +16,7 @@ export function Hero() {
         <div className="inline-flex items-center gap-3 bg-[#1d2130]/90 border-4 border-black px-4 py-2 mb-8 shadow-[6px_6px_0_0_rgba(0,0,0,0.4)]">
           <span className="w-2.5 h-2.5 bg-[#4ADE80] inline-block animate-pulse" />
           <span className="font-pixel text-[10px] sm:text-xs text-[#FFD700] tracking-wider">
-            {profile.handle.toUpperCase()} // UNITY 2D &amp; 3D
+            {profile.handle.toUpperCase()}
           </span>
         </div>
 
