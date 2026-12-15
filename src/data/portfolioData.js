@@ -118,29 +118,29 @@ export const projects = [
       "Explore procedurally generated dungeons, defeat relentless enemy waves, manage auto-attacking weapons in a grid inventory, collect EXP, and choose augments to evolve your loadout. Gold and Diamonds power meta-progression.",
     highlights: [
       {
-        title: "Power Progression & Accomplishment",
+        title: "Accomplishment",
         detail:
-          "A growing sense of power and achievement as players collect EXP, level up, and make strategic augment choices to strengthen their builds and overcome increasingly challenging enemy waves.",
+          "A growing sense of power as players collect EXP, level up, and make strategic augment choices to strengthen their builds and overcome increasingly challenging enemy waves.",
       },
       {
         title: "Creative Buildcrafting & Feedback",
         detail:
-          "Encouraging experimentation with different weapon combinations, inventory arrangements, and augment selections, allowing players to develop unique builds and discover effective combat strategies through gameplay feedback.",
+          "Encouraging experimentation with weapon combinations, grid inventory arrangements, and augments to develop unique builds and discover effective combat strategies through gameplay feedback.",
       },
       {
-        title: "Exploration & Discovery",
+        title: "Curiosity & Discovery",
         detail:
-          "A sense of curiosity and anticipation as players explore procedurally generated dungeons and discover new ways to develop their builds.",
+          "Sparking curiosity as players explore procedurally generated dungeons and uncover new ways to shape their loadout.",
       },
       {
-        title: "Weapon Evolution & Anticipation",
+        title: "Anticipation",
         detail:
-          "A sense of anticipation and reward as players evolve weapons to their final stages, unlocking distinctive visual transformations and powerful abilities.",
+          "Building anticipation and reward as players evolve weapons to their final stages, unlocking distinctive visual transformations and powerful abilities.",
       },
       {
-        title: "Risk & Survival",
+        title: "Loss & Avoidance",
         detail:
-          "Creating tension through enemy encounters, encouraging players to make strategic decisions, adapt their builds, and survive against overwhelming odds.",
+          "Creating survival tension through relentless enemy encounters, pushing players to make strategic decisions, adapt their builds, and survive against overwhelming odds.",
       },
     ],
     tech: ["Unity", "C#", "2D Pixel Art", "Survival", "Procedural"],
@@ -166,29 +166,24 @@ export const projects = [
       "A collaborative jigsaw puzzle experience built for playing together with friends, featuring synchronized piece placement and accessible casual controls.",
     highlights: [
       {
-        title: "Social Influence & Relatedness",
+        title: "Social Relatedness",
         detail:
-          "Fostering shared enjoyment and real-time cooperation as friends collaborate on the same jigsaw board, coordinate placements, and celebrate completing the image together.",
+          "Fostering shared enjoyment as friends collaborate on the same jigsaw board in real time, coordinate placements, and celebrate completing the image together.",
       },
       {
-        title: "Development & Accomplishment",
+        title: "Accomplishment",
         detail:
-          "Delivering a steady, tangible sense of progress and satisfaction as scattered pieces snap together and the full artwork gradually takes shape.",
+          "Delivering a steady sense of satisfaction as scattered pieces snap into place and the full artwork gradually takes shape.",
       },
       {
-        title: "Creative Problem-Solving & Feedback",
+        title: "Creativity & Feedback",
         detail:
-          "Encouraging flexible solving strategies—from building borders to grouping colors and patterns—reinforced by immediate, crisp piece-snapping feedback.",
+          "Supporting flexible solving approaches—whether building borders first or grouping by color and pattern—backed by crisp piece-snapping feedback.",
       },
       {
-        title: "Curiosity & Visual Reveal",
+        title: "Relaxation",
         detail:
-          "Maintaining engagement through the gradual uncovering of visual details, motivating players to search for the next connecting piece.",
-      },
-      {
-        title: "Relaxation & Shared Pace",
-        detail:
-          "Providing a welcoming, low-pressure multiplayer space where players can unwind, converse, and solve puzzles collaboratively at their own rhythm.",
+          "A welcoming, low-pressure multiplayer space where players can unwind, chat, and solve puzzles together at their own pace.",
       },
     ],
     tech: ["Unity", "C#", "Puzzle", "Multiplayer"],
@@ -213,29 +208,24 @@ export const projects = [
       "My very first game project, built in 2024 while learning core 2D game development fundamentals. Play as a capybara escaping the forest across 5 handcrafted pixel-art stages using rock-throwing combat and an energy-charged speed & jump boost.",
     highlights: [
       {
-        title: "Development & Accomplishment",
+        title: "Accomplishment",
         detail:
-          "Building a clear sense of mastery and satisfaction as players learn tight platforming controls, overcome escalating obstacles, and clear all 5 handcrafted stages.",
+          "Building a clear sense of skill mastery as players learn tight platforming controls, overcome escalating obstacles, and clear all 5 handcrafted stages.",
       },
       {
-        title: "Empowerment of Creativity & Feedback",
+        title: "Empowerment",
         detail:
-          "Encouraging players to combine movement, rock-throwing attacks, and energy-boosted jumps to approach hazards and enemies in flexible ways, backed by responsive 2D pixel feedback.",
+          "Combining rock-throwing combat with an energy-charged speed and jump boost so players can approach enemies and parkour gaps in expressive, responsive ways.",
       },
       {
-        title: "Anticipation & Energy Mastery",
+        title: "Anticipation",
         detail:
-          "Charging the energy bar creates anticipation and tactical timing decisions, rewarding players who save their full-energy boost for high jumps and fast parkour dashes.",
+          "Charging the energy bar creates deliberate timing decisions, rewarding players who save their full-energy boost for high jumps and tight sequences.",
       },
       {
         title: "Risk & Avoidance",
         detail:
-          "Creating classic platformer tension through environmental hazards, precision leaps, and enemy encounters that encourage careful timing and quick recovery.",
-      },
-      {
-        title: "Curiosity & Discovery",
-        detail:
-          "Inviting players to explore each new stage's layout, jump rhythms, and handcrafted forest atmosphere on the capybara's escape journey.",
+          "Classic platformer tension through hazards, precision leaps, and enemy encounters that reward careful timing and quick recovery.",
       },
     ],
     tech: ["Unity", "C#", "2D Platformer", "Aseprite"],
