@@ -104,16 +104,21 @@ export function Projects() {
                     </button>
 
                     {isExpanded && (
-                      <ul className="mt-2 space-y-2 bg-[#141824] border-2 border-black p-3.5">
+                      <ul className="mt-2 space-y-2.5 bg-[#141824] border-2 border-black p-4">
                         {project.highlights.map((item) => (
                           <li
-                            key={item}
+                            key={item.title}
                             className="text-xs text-gray-300 font-mono-clean leading-relaxed flex items-start gap-2"
                           >
-                            <span className="text-[#FFD700] font-bold mt-0.5">
+                            <span className="text-[#FFD700] font-bold mt-0.5 shrink-0">
                               &gt;
                             </span>
-                            <span>{item}</span>
+                            <span>
+                              <strong className="text-white font-bold">
+                                {item.title}:
+                              </strong>{" "}
+                              {item.detail}
+                            </span>
                           </li>
                         ))}
                       </ul>
