@@ -1,112 +1,198 @@
+import { useState } from "react";
+import { profile } from "../../data/portfolioData";
+
 export function Contact() {
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = profile.emailHref;
+    }
+  };
+
+  const handleSendMail = (e) => {
+    e.preventDefault();
+    const finalSubject = encodeURIComponent(
+      subject.trim() || "Game Development Inquiry - Portfolio"
+    );
+    const finalBody = encodeURIComponent(message.trim());
+    window.location.href = `mailto:${profile.email}?subject=${finalSubject}&body=${finalBody}`;
+  };
+
   return (
-    <section id="contact" className="min-h-screen py-24 px-6 bg-[#2B2B2B] relative">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-center gap-6 mb-16">
-          <h2 className="text-white font-['Press_Start_2P',_monospace] text-4xl 
-                       drop-shadow-[4px_4px_0_rgba(0,0,0,0.5)]">
+    <section id="contact" className="min-h-screen py-24 px-4 sm:px-6 relative z-10">
+      <div className="max-w-5xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-14">
+          <p className="font-pixel text-xs text-[#FFD700] mb-3 drop-shadow-[2px_2px_0_rgba(0,0,0,0.6)]">
+            FINAL STAGE // START CO-OP
+          </p>
+          <h2 className="text-white font-pixel text-2xl sm:text-4xl drop-shadow-[4px_4px_0_rgba(0,0,0,0.6)]">
             CONTACT
           </h2>
         </div>
 
-        <div className="bg-[#5C94FC] border-4 border-black p-8 
-                      shadow-[12px_12px_0_0_rgba(0,0,0,0.5)] mb-12">
-          <p className="text-white font-['Press_Start_2P',_monospace] text-sm text-center leading-loose mb-8">
-            GOT SOME GREAT IDEAS? <br />LET'S COLLABORATE!
-          </p>
-
-          <form className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          {/* Direct Info Card */}
+          <div className="lg:col-span-5 pixel-panel p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <label className="block text-white font-['Press_Start_2P',_monospace] text-xs mb-3">
-                NAME
-              </label>
-              <input
-                type="text"
-                disabled
-                className="w-full bg-white border-4 border-black px-4 py-3 
-                         font-['Press_Start_2P',_monospace] text-sm
-                         focus:outline-none focus:shadow-[4px_4px_0_0_rgba(255,215,0,1)]
-                         transition-shadow"
-                placeholder="LE MINH PHUONG"
-              />
+              <h3 className="font-pixel text-sm text-[#FFD700] mb-4">
+                DIRECT CHANNELS
+              </h3>
+              <p className="text-gray-300 font-mono-clean text-sm leading-relaxed mb-6">
+                Open to game development internships, junior roles, game jams,
+                and collaborative Unity projects.
+              </p>
+
+              <div className="space-y-4">
+                <div className="bg-[#141824] border-2 border-black p-4">
+                  <div className="font-pixel text-[10px] text-gray-400 mb-1.5">
+                    EMAIL
+                  </div>
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <a
+                      href={profile.emailHref}
+                      className="text-white font-mono-clean text-sm font-semibold hover:text-[#FFD700] break-all"
+                    >
+                      {profile.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="font-pixel text-[9px] px-2.5 py-1.5 bg-[#FFD700] text-black border-2 border-black cursor-pointer"
+                    >
+                      {copied ? "COPIED" : "COPY"}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="bg-[#141824] border-2 border-black p-4">
+                  <div className="font-pixel text-[10px] text-gray-400 mb-1.5">
+                    PHONE
+                  </div>
+                  <a
+                    href={profile.phoneHref}
+                    className="text-white font-mono-clean text-sm font-semibold hover:text-[#FFD700]"
+                  >
+                    {profile.phone}
+                  </a>
+                </div>
+
+                <div className="bg-[#141824] border-2 border-black p-4">
+                  <div className="font-pixel text-[10px] text-gray-400 mb-1.5">
+                    LOCATION
+                  </div>
+                  <div className="text-white font-mono-clean text-sm font-semibold">
+                    {profile.location}
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label className="block text-white font-['Press_Start_2P',_monospace] text-xs mb-3">
-                EMAIL
-              </label>
-              <input
-                type="email"
-                disabled
-                className="w-full bg-white border-4 border-black px-4 py-3 
-                         font-['Press_Start_2P',_monospace] text-sm
-                         focus:outline-none focus:shadow-[4px_4px_0_0_rgba(255,215,0,1)]
-                         transition-shadow"
-                placeholder="lmp1972005@gmail.com"
-              />
-            </div>
+            <a
+              href={profile.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 text-center bg-[#4ADE80] text-black font-pixel text-xs px-5 py-3.5 pixel-btn block"
+            >
+              DOWNLOAD / VIEW CV (PDF)
+            </a>
+          </div>
 
-            {/* <div>
-              <label className="block text-white font-['Press_Start_2P',_monospace] text-xs mb-3">
-                MESSAGE
-              </label>
-              <textarea
-                rows={6}
-                className="w-full bg-white border-4 border-black px-4 py-3 
-                         font-['Press_Start_2P',_monospace] text-sm
-                         focus:outline-none focus:shadow-[4px_4px_0_0_rgba(255,215,0,1)]
-                         transition-shadow resize-none"
-                placeholder="YOUR MESSAGE HERE..."
-              />
-            </div> */}
+          {/* Quick Mail Composer */}
+          <div className="lg:col-span-7 pixel-panel p-6 sm:p-8">
+            <h3 className="font-pixel text-sm text-[#FFD700] mb-2">
+              SEND A MESSAGE
+            </h3>
+            <p className="text-gray-300 font-mono-clean text-xs sm:text-sm mb-6">
+              Compose your message below to open a pre-filled email directly to{" "}
+              <span className="text-white font-semibold">{profile.email}</span>.
+            </p>
 
-            <button
-                type="button"
-                onClick={() => window.open("https://mail.google.com", "_blank")}
-                className="w-full bg-[#FFD700] text-black font-['Press_Start_2P',_monospace] text-sm 
-                        px-8 py-4 border-4 border-black shadow-[8px_8px_0_0_rgba(0,0,0,0.3)]
-                        hover:shadow-[4px_4px_0_0_rgba(0,0,0,0.3)] hover:translate-x-1 hover:translate-y-1
-                        transition-all duration-100 active:shadow-none active:translate-x-2 active:translate-y-2"
+            <form onSubmit={handleSendMail} className="space-y-5">
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="block text-white font-pixel text-[10px] mb-2.5"
                 >
-                SEND MAIL
-            </button>
-          </form>
+                  SUBJECT
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="w-full bg-[#141824] text-white border-4 border-black px-4 py-3 font-mono-clean text-sm focus:outline-none focus:border-[#FFD700]"
+                  placeholder="Game Developer Opportunity / Collaboration"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block text-white font-pixel text-[10px] mb-2.5"
+                >
+                  MESSAGE
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="w-full bg-[#141824] text-white border-4 border-black px-4 py-3 font-mono-clean text-sm focus:outline-none focus:border-[#FFD700] resize-none"
+                  placeholder="Hi Phuong, I checked out your games on itch.io and would love to connect..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#FFD700] text-black font-pixel text-xs sm:text-sm px-8 py-4 pixel-btn cursor-pointer"
+              >
+                OPEN IN MAIL CLIENT
+              </button>
+            </form>
+          </div>
         </div>
 
         {/* Social Links */}
-        <div className="flex justify-center gap-6">
-        {[
-            { name: 'GITHUB', url: 'https://github.com/LeeMinhPhuowng' },
-            { name: 'FACEBOOK', url: 'https://www.facebook.com/slothprofessor/' },
-            { name: 'ITCH.IO', url: 'https://tooslothfultocode.itch.io/' },
-            { name: 'TIKTOK', url: 'https://www.tiktok.com/@lee.minh.phuowng' },
-        ].map((item) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
+          {profile.socials.map((item) => (
             <a
-            key={item.name}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white text-black font-['Press_Start_2P',_monospace] text-xs 
-                        px-6 py-3 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,0.3)]
-                        hover:bg-[#FFD700] hover:shadow-[2px_2px_0_0_rgba(0,0,0,0.3)]
-                        hover:translate-x-1 hover:translate-y-1
-                        transition-all duration-100 inline-block"
+              key={item.name}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-panel pixel-panel-hover p-4 text-center block group"
             >
-            {item.name}
+              <div
+                className="w-full h-1.5 mb-3 border border-black"
+                style={{ backgroundColor: item.accent }}
+              />
+              <div className="font-pixel text-xs text-white group-hover:text-[#FFD700] transition-colors">
+                {item.name}
+              </div>
+              <div className="font-mono-clean text-[11px] text-gray-400 mt-1 truncate">
+                {item.label}
+              </div>
             </a>
-        ))}
+          ))}
         </div>
-
 
         {/* Footer */}
-        <div className="mt-16 text-center">
-          <p className="text-gray-400 font-['Press_Start_2P',_monospace] text-xs">
-            © 2026 TOO SLOTHFUL TO CODE
+        <footer className="text-center pt-8 border-t-2 border-white/10">
+          <p className="text-gray-300 font-pixel text-[11px]">
+            &copy; 2026 {profile.displayName} ({profile.handle.toUpperCase()})
           </p>
-          <p className="text-gray-500 font-['Press_Start_2P',_monospace] text-xs mt-2">
-            HAVE A NICE DAY!
+          <p className="text-gray-400 font-mono-clean text-xs mt-2">
+            Built with React, Tailwind CSS &amp; 16-bit Pixel Sky Canvas
           </p>
-        </div>
+        </footer>
       </div>
     </section>
   );

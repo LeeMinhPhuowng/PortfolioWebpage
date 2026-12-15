@@ -3,21 +3,17 @@ import { Navigation } from "./app/components/Navigation";
 import { Projects } from "./app/components/Projects";
 import { About } from "./app/components/About";
 import { Contact } from "./app/components/Contact";
-// import { Background } from "./app/components/Background";
-import { FloatingPixels } from "./app/components/FloatingPixels";
-// import { Score } from "./app/components/Score";
+import { PixelSkyScene } from "./app/components/PixelSkyScene";
 import { PowerUps } from "./app/components/PowerUps";
 
 export default function App() {
   return (
-    <div className="size-full bg-[#5C94FC] overflow-x-hidden">
-      <FloatingPixels />
-      {/* <Background /> */}
-      {/* <Score /> */}
+    <div className="min-h-screen w-full relative overflow-x-hidden">
+      <PixelSkyScene />
       <PowerUps />
       <Navigation />
-      <main>
-        <Hero />  
+      <main className="relative z-10">
+        <Hero />
         <Projects />
         <About />
         <Contact />
